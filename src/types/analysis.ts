@@ -412,3 +412,218 @@ export interface UXAnalysisResult {
   findings: Finding[];
   recommendations: Recommendation[];
 }
+
+// ============================================================================
+// Mobile Analysis Types
+// ============================================================================
+
+/**
+ * Viewport configuration analysis.
+ */
+export interface ViewportData {
+  hasViewportMeta: boolean;
+  width: string | null;
+  initialScale: number | null;
+  userScalable: boolean;
+}
+
+/**
+ * Touch target analysis.
+ */
+export interface TouchTargetData {
+  total: number;
+  tooSmall: number;
+  minSize: number;
+  elements: Array<{
+    selector: string;
+    width: number;
+    height: number;
+  }>;
+}
+
+/**
+ * Font size analysis for mobile readability.
+ */
+export interface FontSizeData {
+  hasReadableBase: boolean;
+  baseFontSize: number | null;
+  smallTextCount: number;
+}
+
+/**
+ * Complete mobile analysis result.
+ */
+export interface MobileAnalysisResult {
+  viewport: ViewportData;
+  touchTargets: TouchTargetData;
+  fontSizes: FontSizeData;
+  hasMediaQueries: boolean;
+  mobileScore: number;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
+
+// ============================================================================
+// Content Analysis Types
+// ============================================================================
+
+/**
+ * Readability scores.
+ */
+export interface ReadabilityData {
+  fleschReadingEase: number | null;
+  fleschKincaidGrade: number | null;
+  textStandard: string | null;
+  averageSentenceLength: number;
+  averageWordLength: number;
+}
+
+/**
+ * Word count statistics.
+ */
+export interface WordCountData {
+  total: number;
+  unique: number;
+  paragraphs: number;
+  sentences: number;
+}
+
+/**
+ * Content quality indicators.
+ */
+export interface ContentQualityData {
+  hasSubheadings: boolean;
+  subheadingCount: number;
+  hasBulletPoints: boolean;
+  hasImages: boolean;
+  imageToTextRatio: number;
+}
+
+/**
+ * Keyword analysis.
+ */
+export interface KeywordData {
+  topKeywords: Array<{
+    word: string;
+    count: number;
+    density: number;
+  }>;
+  keywordDensity: number;
+}
+
+/**
+ * Complete content analysis result.
+ */
+export interface ContentAnalysisResult {
+  readability: ReadabilityData;
+  wordCount: WordCountData;
+  quality: ContentQualityData;
+  keywords: KeywordData;
+  contentScore: number;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
+
+// ============================================================================
+// Responsiveness Analysis Types
+// ============================================================================
+
+/**
+ * Breakpoint analysis.
+ */
+export interface BreakpointData {
+  hasBreakpoints: boolean;
+  breakpoints: number[];
+  mediaQueries: string[];
+}
+
+/**
+ * Flexible layout analysis.
+ */
+export interface FlexibleLayoutData {
+  usesFlexbox: boolean;
+  usesGrid: boolean;
+  usesPercentWidths: boolean;
+  fixedWidthElements: number;
+}
+
+/**
+ * Responsive images analysis.
+ */
+export interface ResponsiveImageData {
+  total: number;
+  withSrcset: number;
+  withSizes: number;
+  withPicture: number;
+}
+
+/**
+ * Complete responsiveness analysis result.
+ */
+export interface ResponsivenessAnalysisResult {
+  breakpoints: BreakpointData;
+  layout: FlexibleLayoutData;
+  images: ResponsiveImageData;
+  responsiveScore: number;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
+
+// ============================================================================
+// Crawlability Analysis Types
+// ============================================================================
+
+/**
+ * Internal links analysis.
+ */
+export interface InternalLinksData {
+  total: number;
+  unique: number;
+  broken: string[];
+  orphaned: string[];
+}
+
+/**
+ * External links analysis.
+ */
+export interface ExternalLinksData {
+  total: number;
+  unique: number;
+  nofollow: number;
+  broken: string[];
+}
+
+/**
+ * URL structure analysis.
+ */
+export interface URLStructureData {
+  isClean: boolean;
+  hasTrailingSlash: boolean;
+  depth: number;
+  hasQueryParams: boolean;
+  issues: string[];
+}
+
+/**
+ * Indexability analysis.
+ */
+export interface IndexabilityData {
+  isIndexable: boolean;
+  hasNoindex: boolean;
+  hasNofollow: boolean;
+  canonicalMatches: boolean;
+  blockedByRobots: boolean;
+}
+
+/**
+ * Complete crawlability analysis result.
+ */
+export interface CrawlabilityAnalysisResult {
+  internalLinks: InternalLinksData;
+  externalLinks: ExternalLinksData;
+  urlStructure: URLStructureData;
+  indexability: IndexabilityData;
+  crawlabilityScore: number;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
