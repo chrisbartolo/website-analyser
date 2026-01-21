@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (NOT STARTED)
+**Current focus:** Phase 4 - Grading & Reporting (Plan 1 complete)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
-Plan: 0 of TBD in current phase
-Status: Ready to plan Phase 4
-Last activity: 2026-01-21 - Phase 3 Complete (all 11 plans executed, all 9 analyzer categories working)
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-01-21 - Completed 04-01-PLAN.md (Grade types and thresholds)
 
-Progress: [----------] 0% (Phase 4)
+Progress: [#---------] 10% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 3.5 min
-- Total execution time: 28 min
+- Total plans completed: 9
+- Average duration: 3.3 min
+- Total execution time: 30 min
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [----------] 0% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
+| 04-grading-reporting | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (4 min), 02-04 (3 min), 02-05 (4 min), 02-03 (4 min), 02-06 (4 min)
-- Trend: stable
+- Last 5 plans: 02-04 (3 min), 02-05 (4 min), 02-03 (4 min), 02-06 (4 min), 04-01 (2 min)
+- Trend: stable to improving
 
 *Updated after each plan completion*
 
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - All 9 analyzer categories integrated with try/catch graceful degradation
 - Generic displaySection helper for consistent CLI category display
 - Sitemap URLs passed from SEO result to crawlability analyzer for orphan detection
+- Grade thresholds: A>=90, B>=80, C>=70, D>=60, F<60 (standard academic scale)
+- Category weights: Performance 20%, SEO 15%, Security 15%, Mobile/UX/Content/BestPractices 10%, Responsiveness/Crawlability 5%
+- Severity deductions: error=10, warning=3, info=1 points
 
 ### Pending Todos
 
@@ -81,10 +85,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
+Phase 4 Plan 1 complete - no issues.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Phase 3 Complete - Ready to plan Phase 4 (Grading & Reporting)
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
-Notes: All 9 analyzer categories working. 47 findings on example.com test. Ready for /gsd:plan-phase 4
+Notes: Grade types (LetterGrade, CategoryGrade, GradedAnalysisResult) and threshold constants created. Ready for 04-02 (grader implementation).
