@@ -29,11 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User sees progress output during scan (not silent execution)
   4. User receives clear error message when providing invalid URL
   5. Browser automation successfully fetches rendered page content (not just raw HTML)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Project setup: TypeScript ESM config, dependencies, directory structure
+- [ ] 01-02-PLAN.md — CLI & Browser: Commander CLI, URL validation, Puppeteer browser, progress output
 
 ### Phase 2: Core Analysis
 **Goal**: User gets SEO, Performance, and Security audit results with findings and recommendations
@@ -94,7 +94,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/2 | Planned | - |
 | 2. Core Analysis | 0/TBD | Not started | - |
 | 3. Complete Coverage | 0/TBD | Not started | - |
 | 4. Grading & Reporting | 0/TBD | Not started | - |
