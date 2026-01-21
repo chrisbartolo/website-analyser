@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### CLI & Core
 
-- [ ] **CLI-01**: User can run CLI with URL argument and depth flag (quick/deep)
-- [ ] **CLI-02**: User can specify output directory for reports
-- [ ] **CLI-03**: CLI displays progress during scan
-- [ ] **CLI-04**: CLI handles invalid URLs gracefully with clear error messages
+- [x] **CLI-01**: User can run CLI with URL argument and depth flag (quick/deep)
+- [x] **CLI-02**: User can specify output directory for reports
+- [x] **CLI-03**: CLI displays progress during scan
+- [x] **CLI-04**: CLI handles invalid URLs gracefully with clear error messages
 
 ### SEO
 
@@ -142,10 +142,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CLI-01 | 1 | Pending |
-| CLI-02 | 1 | Pending |
-| CLI-03 | 1 | Pending |
-| CLI-04 | 1 | Pending |
+| CLI-01 | 1 | Complete |
+| CLI-02 | 1 | Complete |
+| CLI-03 | 1 | Complete |
+| CLI-04 | 1 | Complete |
 | SEO-01 | 2 | Pending |
 | SEO-02 | 2 | Pending |
 | SEO-03 | 2 | Pending |

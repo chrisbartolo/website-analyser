@@ -12,7 +12,7 @@ Website Analyser follows a four-phase progression from CLI foundation through co
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - CLI interface, URL handling, browser driver infrastructure
+- [x] **Phase 1: Foundation** - CLI interface, URL handling, browser driver infrastructure
 - [ ] **Phase 2: Core Analysis** - Data gathering plus SEO, Performance, Security auditors
 - [ ] **Phase 3: Complete Coverage** - Remaining 6 category auditors (UX, Mobile, Content, Best Practices, Crawlability, Responsiveness)
 - [ ] **Phase 4: Grading & Reporting** - Scoring system and professional HTML report generation
@@ -32,8 +32,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project setup: TypeScript ESM config, dependencies, directory structure
-- [ ] 01-02-PLAN.md — CLI & Browser: Commander CLI, URL validation, Puppeteer browser, progress output
+- [x] 01-01-PLAN.md — Project setup: TypeScript ESM config, dependencies, directory structure
+- [x] 01-02-PLAN.md — CLI & Browser: Commander CLI, URL validation, Puppeteer browser, progress output
 
 ### Phase 2: Core Analysis
 **Goal**: User gets SEO, Performance, and Security audit results with findings and recommendations
@@ -94,7 +94,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planned | - |
+| 1. Foundation | 2/2 | Complete | 2025-01-21 |
 | 2. Core Analysis | 0/TBD | Not started | - |
 | 3. Complete Coverage | 0/TBD | Not started | - |
 | 4. Grading & Reporting | 0/TBD | Not started | - |
