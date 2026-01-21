@@ -66,12 +66,20 @@ Plans:
   4. User sees Best Practices findings (HTML validity, accessibility basics, keyboard navigation, broken links, redirect chains)
   5. User sees Responsiveness findings (layout behavior at mobile/tablet/desktop breakpoints)
   6. User sees Crawlability findings (internal linking, orphan pages, crawl traps)
-**Plans**: TBD
+**Plans**: 11 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — Foundation: Type definitions, text-readability-ts dependency
+- [ ] 03-02-PLAN.md — Mobile: Viewport analyzer (MOB-01), Mobile audit from Lighthouse (MOB-02)
+- [ ] 03-03-PLAN.md — Content Part 1: Contrast from Lighthouse (CONT-01), Readability scoring (CONT-02)
+- [ ] 03-04-PLAN.md — Content Part 2: Heading hierarchy (CONT-03), Content density (CONT-04), orchestrator
+- [ ] 03-05-PLAN.md — UX Part 1: Navigation analyzer (UX-01), Link visibility (UX-02)
+- [ ] 03-06-PLAN.md — UX Part 2: Click depth (UX-03), Page hierarchy (UX-04), orchestrator
+- [ ] 03-07-PLAN.md — Best Practices Part 1: HTML structure (BEST-01), Accessibility from Lighthouse (BEST-02)
+- [ ] 03-08-PLAN.md — Best Practices Part 2: Keyboard nav (BEST-03), Broken links (BEST-04), Redirects (BEST-05), orchestrator
+- [ ] 03-09-PLAN.md — Responsiveness: Breakpoint testing via Puppeteer (RESP-01)
+- [ ] 03-10-PLAN.md — Crawlability: Internal links (CRAWL-01), Orphan pages (CRAWL-02), Crawl traps (CRAWL-03)
+- [ ] 03-11-PLAN.md — Integration: Wire all 6 new analyzers into main analyzer, update CLI display
 
 ### Phase 4: Grading & Reporting
 **Goal**: User receives professional HTML report with A-F grades per category and branded output
@@ -99,7 +107,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2025-01-21 |
 | 2. Core Analysis | 6/6 | Complete | 2026-01-21 |
-| 3. Complete Coverage | 0/TBD | Not started | - |
+| 3. Complete Coverage | 0/11 | Planned | - |
 | 4. Grading & Reporting | 0/TBD | Not started | - |
 
 ## Requirement Coverage
