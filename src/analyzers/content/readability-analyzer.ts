@@ -19,12 +19,14 @@ interface ReadabilityLib {
   sentenceCount(text: string): number;
 }
 
-// Handle text-readability-ts CJS/ESM interop - may be default export or module itself
+// Handle text-readability-ts CJS/ESM interop
+// The library exports a class instance via module.exports = readability
+// In ESM context, this becomes either the default export or the module itself
 const readability = (
   'default' in readabilityModule
-    ? (readabilityModule as { default: ReadabilityLib }).default
-    : readabilityModule
-) as unknown as ReadabilityLib;
+    ? (readabilityModule as unknown as { default: ReadabilityLib }).default
+    : readabilityModule as unknown as ReadabilityLib
+);
 
 /**
  * Result of readability analysis.
