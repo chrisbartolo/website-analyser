@@ -4,3 +4,4 @@
  */
 
 export * from './thresholds.js';
+export * from './grader.js';
