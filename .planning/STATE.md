@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (Plan 1 complete)
+**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 3 complete)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
-Plan: 1 of TBD in current phase
-Status: In progress
-Last activity: 2026-01-21 - Completed 04-01-PLAN.md (Grade types and thresholds)
+Plan: 3 of TBD in current phase
+Status: In progress - Wave 2 execution
+Last activity: 2026-01-21 - Completed 04-03-PLAN.md (Branding config loader)
 
-Progress: [#---------] 10% (Phase 4)
+Progress: [##--------] 20% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: 3.3 min
-- Total execution time: 30 min
+- Total plans completed: 10
+- Average duration: 3.1 min
+- Total execution time: 31 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [#---------] 10% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 1 | 2 min | 2 min |
+| 04-grading-reporting | 2 | 3 min | 1.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (3 min), 02-05 (4 min), 02-03 (4 min), 02-06 (4 min), 04-01 (2 min)
+- Last 5 plans: 02-05 (4 min), 02-03 (4 min), 02-06 (4 min), 04-01 (2 min), 04-03 (1 min)
 - Trend: stable to improving
 
 *Updated after each plan completion*
@@ -73,6 +73,9 @@ Recent decisions affecting current work:
 - Grade thresholds: A>=90, B>=80, C>=70, D>=60, F<60 (standard academic scale)
 - Category weights: Performance 20%, SEO 15%, Security 15%, Mobile/UX/Content/BestPractices 10%, Responsiveness/Crawlability 5%
 - Severity deductions: error=10, warning=3, info=1 points
+- Config files searched in order: .website-analyser.json, website-analyser.config.json
+- Empty BrandingConfig returned if no config file found (graceful default)
+- Invalid hex colors logged as warnings and removed from config
 
 ### Pending Todos
 
@@ -85,11 +88,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
-Phase 4 Plan 1 complete - no issues.
+Phase 4 Plans 1, 3 complete - no issues.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 04-01-PLAN.md
+Stopped at: Completed 04-03-PLAN.md
 Resume file: None
-Notes: Grade types (LetterGrade, CategoryGrade, GradedAnalysisResult) and threshold constants created. Ready for 04-02 (grader implementation).
+Notes: Branding config loader (loadBrandingConfig) created. Searches .website-analyser.json and website-analyser.config.json in cwd. Ready for 04-07 (HTML report generator).
