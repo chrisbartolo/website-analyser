@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3, 4 complete)
+**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3, 4, 5 complete)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
-Plan: 4 of TBD in current phase
-Status: In progress - Wave 2 complete
-Last activity: 2026-01-21 - Completed 04-04-PLAN.md (Report templates - styles and components)
+Plan: 5 of TBD in current phase
+Status: In progress - Wave 3 executing
+Last activity: 2026-01-21 - Completed 04-05-PLAN.md (HTML report generator)
 
-Progress: [####------] 40% (Phase 4)
+Progress: [#####-----] 50% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 2.8 min
-- Total execution time: 34 min
+- Total plans completed: 13
+- Average duration: 2.7 min
+- Total execution time: 35.5 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [####------] 40% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 4 | 6 min | 1.5 min |
+| 04-grading-reporting | 5 | 7.5 min | 1.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-06 (4 min), 04-01 (2 min), 04-03 (1 min), 04-02 (1 min), 04-04 (2 min)
+- Last 5 plans: 04-01 (2 min), 04-03 (1 min), 04-02 (1 min), 04-04 (2 min), 04-05 (1.5 min)
 - Trend: stable to improving
 
 *Updated after each plan completion*
@@ -82,6 +82,8 @@ Recent decisions affecting current work:
 - Monospace severity icons [x], [!], [i] for accessible text rendering
 - HTML escaping on all user-provided content for XSS prevention
 - Small badge variant for category sections, large for overall grade
+- Template composition pattern: html-generator delegates to report.ts which composes styles + components
+- Report filename format: report-{hostname}-{ISO-timestamp}.html with sanitized characters
 
 ### Pending Todos
 
@@ -94,11 +96,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
-Phase 4 Plans 1, 2, 3, 4 complete - no issues.
+Phase 4 Plans 1, 2, 3, 4, 5 complete - no issues.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 04-04-PLAN.md
+Stopped at: Completed 04-05-PLAN.md
 Resume file: None
-Notes: Report templates (styles.ts, components.ts) created with CSS variables for branding and 6 HTML component generators. Wave 2 complete (04-02, 04-03, 04-04). Ready for Wave 3.
+Notes: HTML report generator created with branded templates, executive summary, 9 category sections, and file saving. Wave 3 in progress (04-05 complete).
