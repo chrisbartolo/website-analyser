@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3, 4, 5, 6 complete)
+**Current focus:** Phase 4 - Grading & Reporting (COMPLETE)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
-Plan: 6 of TBD in current phase
-Status: In progress - Wave 3 executing
-Last activity: 2026-01-21 - Completed 04-06-PLAN.md (JSON exporter)
+Plan: 7 of 7 in current phase
+Status: Phase 4 COMPLETE
+Last activity: 2026-01-21 - Completed 04-07-PLAN.md (CLI Integration)
 
-Progress: [######----] 60% (Phase 4)
+Progress: [##########] 100% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 2.7 min
-- Total execution time: 37.5 min
+- Total execution time: 40 min
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [######----] 60% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 6 | 9.5 min | 1.6 min |
+| 04-grading-reporting | 7 | 12 min | 1.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (1 min), 04-02 (1 min), 04-04 (2 min), 04-05 (1.5 min), 04-06 (2 min)
-- Trend: stable to improving
+- Last 5 plans: 04-04 (2 min), 04-05 (1.5 min), 04-06 (2 min), 04-07 (2.5 min)
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -87,10 +87,12 @@ Recent decisions affecting current work:
 - JSON export imports generateReportFilename from html-generator to avoid duplication
 - JsonReport version field for API stability tracking
 - JSON summary includes findingCount per category for quick overview
+- --format option uses Commander Option.choices() for validation
+- getGradeColor helper maps letter grades to chalk colors (A=green, B=greenBright, C=yellow, D=orange, F=red)
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
 
@@ -99,11 +101,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
-Phase 4 Plans 1, 2, 3, 4, 5, 6 complete - no issues.
+Phase 4 complete - all 7 plans executed successfully.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 04-06-PLAN.md
+Stopped at: Completed 04-07-PLAN.md (CLI Integration)
 Resume file: None
-Notes: JSON exporter created with CI-friendly structure. Wave 3 in progress (04-05, 04-06 complete).
+Notes: Phase 4 complete. Website analyser is now feature-complete with grading, HTML/JSON reporting, and configurable output format via CLI.
