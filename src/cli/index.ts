@@ -40,7 +40,7 @@ function getSeverityDisplay(severity: Finding['severity']): { icon: string; colo
 /**
  * Display findings in a formatted way.
  */
-function displayFindings(findings: Finding[], title: string): void {
+function displayFindings(findings: Finding[]): void {
   if (findings.length === 0) {
     console.log(chalk.green(`  [ok] No issues found`));
     return;
@@ -53,6 +53,26 @@ function displayFindings(findings: Finding[], title: string): void {
       console.log(chalk.gray(`      ${finding.details}`));
     }
   }
+}
+
+/**
+ * Display a generic section with header and findings.
+ */
+function displaySection(title: string, section: { findings: Finding[] } | null): void {
+  console.log(chalk.cyan.bold('-'.repeat(60)));
+  console.log(chalk.cyan.bold(`  ${title.toUpperCase()}`));
+  console.log(chalk.cyan.bold('-'.repeat(60)));
+  console.log();
+
+  if (!section) {
+    console.log(chalk.yellow(`  ${title} analysis unavailable`));
+    console.log();
+    return;
+  }
+
+  console.log(chalk.white.bold('  Findings:'));
+  displayFindings(section.findings);
+  console.log();
 }
 
 /**
@@ -117,7 +137,7 @@ function displayResults(result: AnalysisResult): void {
 
     // SEO Findings
     console.log(chalk.white.bold('  Findings:'));
-    displayFindings(result.seo.findings, 'SEO');
+    displayFindings(result.seo.findings);
     console.log();
   } else {
     console.log(chalk.red('  SEO analysis failed'));
@@ -163,7 +183,7 @@ function displayResults(result: AnalysisResult): void {
 
     // Performance Findings
     console.log(chalk.white.bold('  Findings:'));
-    displayFindings(result.performance.findings, 'Performance');
+    displayFindings(result.performance.findings);
     console.log();
   } else {
     console.log(chalk.yellow('  Performance analysis unavailable (Lighthouse may have failed)'));
@@ -213,9 +233,27 @@ function displayResults(result: AnalysisResult): void {
 
     // Security Findings
     console.log(chalk.white.bold('  Findings:'));
-    displayFindings(result.security.findings, 'Security');
+    displayFindings(result.security.findings);
     console.log();
   }
+
+  // Mobile Section
+  displaySection('Mobile Optimization', result.mobile);
+
+  // UX Section
+  displaySection('User Experience', result.ux);
+
+  // Content Section
+  displaySection('Content Architecture', result.content);
+
+  // Best Practices Section
+  displaySection('Best Practices', result.bestPractices);
+
+  // Responsiveness Section
+  displaySection('Responsiveness', result.responsiveness);
+
+  // Crawlability Section
+  displaySection('Crawlability', result.crawlability);
 
   console.log(chalk.cyan.bold('='.repeat(60)));
   console.log();
