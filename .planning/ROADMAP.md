@@ -92,11 +92,16 @@ Plans:
   4. HTML report opens in browser with professional layout and all findings
   5. User can configure branding (logo, colors, company name) via config file
   6. JSON output available for programmatic access / CI integration
-**Plans**: TBD
+**Plans**: 7 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — Foundation: Type definitions (grades.ts, config.ts), thresholds module
+- [ ] 04-02-PLAN.md — Grading: Category scoring and weighted average calculation
+- [ ] 04-03-PLAN.md — Branding: Config file loader (.website-analyser.json)
+- [ ] 04-04-PLAN.md — HTML Templates: CSS styles and reusable components
+- [ ] 04-05-PLAN.md — HTML Generator: Full report generation with executive summary
+- [ ] 04-06-PLAN.md — JSON Export: CI-friendly JSON output
+- [ ] 04-07-PLAN.md — Integration: Wire grading and reporting into CLI, add --format flag
 
 ## Progress
 
@@ -108,7 +113,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2025-01-21 |
 | 2. Core Analysis | 6/6 | Complete | 2026-01-21 |
 | 3. Complete Coverage | 11/11 | Complete | 2026-01-21 |
-| 4. Grading & Reporting | 0/TBD | Not started | - |
+| 4. Grading & Reporting | 0/7 | Not started | - |
 
 ## Requirement Coverage
 
