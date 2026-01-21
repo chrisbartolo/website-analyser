@@ -33,3 +33,9 @@ export * from './findings.js';
 
 // Analysis result types (all 9 categories)
 export * from './analysis.js';
+
+// Grade types (Phase 4)
+export * from './grades.js';
+
+// Branding config types (Phase 4)
+export * from './config.js';
