@@ -1,0 +1,160 @@
+/**
+ * Color contrast analyzer for accessibility analysis.
+ * Extracts color-contrast audit data from Lighthouse results.
+ * CONT-01: Readability contrast
+ */
+/**
+ * WCAG contrast ratio thresholds.
+ */
+const WCAG_THRESHOLDS = {
+    /** AA standard for normal text */
+    normalText: 4.5,
+    /** AA standard for large text (>= 18pt or >= 14pt bold) */
+    largeText: 3.0,
+    /** AAA standard for normal text */
+    normalTextAAA: 7.0,
+    /** AAA standard for large text */
+    largeTextAAA: 4.5,
+};
+/**
+ * Extracts a single contrast issue from Lighthouse audit item.
+ */
+function extractContrastIssue(item) {
+    try {
+        const node = item.node;
+        if (!node)
+            return null;
+        return {
+            selector: node.selector || 'unknown',
+            snippet: node.snippet || '',
+            contrastRatio: item.contrastRatio || 0,
+            requiredRatio: item.thresholdAa || WCAG_THRESHOLDS.normalText,
+            foreground: item.foreground || 'unknown',
+            background: item.background || 'unknown',
+            fontSize: item.fontSize || 'unknown',
+            fontWeight: item.fontWeight || 'unknown',
+        };
+    }
+    catch {
+        return null;
+    }
+}
+/**
+ * Generates findings based on contrast issues.
+ */
+function generateFindings(passed, failingCount, issues) {
+    const findings = [];
+    if (!passed && failingCount > 0) {
+        findings.push({
+            severity: 'error',
+            code: 'CONT_CONTRAST_FAIL',
+            message: `${failingCount} element${failingCount === 1 ? '' : 's'} with insufficient color contrast`,
+            details: 'Elements do not meet WCAG 2.1 AA contrast requirements. This makes text difficult to read for users with visual impairments.',
+        });
+        // Add specific issues as info findings (up to 5)
+        const topIssues = issues.slice(0, 5);
+        for (const issue of topIssues) {
+            const ratio = issue.contrastRatio.toFixed(2);
+            const required = issue.requiredRatio.toFixed(1);
+            findings.push({
+                severity: 'info',
+                code: 'CONT_CONTRAST_DETAIL',
+                message: `Contrast ratio ${ratio}:1 (needs ${required}:1) for element: ${issue.selector}`,
+                details: `Foreground: ${issue.foreground}, Background: ${issue.background}`,
+            });
+        }
+        if (issues.length > 5) {
+            findings.push({
+                severity: 'info',
+                code: 'CONT_CONTRAST_MORE',
+                message: `...and ${issues.length - 5} more contrast issues`,
+            });
+        }
+    }
+    return findings;
+}
+/**
+ * Generates recommendations based on contrast issues.
+ */
+function generateRecommendations(passed, failingCount) {
+    const recommendations = [];
+    if (!passed && failingCount > 0) {
+        recommendations.push({
+            priority: 'high',
+            code: 'CONT_FIX_CONTRAST',
+            message: `Fix color contrast on ${failingCount} element${failingCount === 1 ? '' : 's'}`,
+            codeExample: `/* Ensure text meets WCAG AA contrast ratios */
+/* Normal text: minimum 4.5:1 contrast ratio */
+/* Large text (>=18pt or >=14pt bold): minimum 3:1 */
+
+.low-contrast-text {
+  /* Before: #777 on #fff = 4.48:1 (FAIL) */
+  color: #767676; /* After: 4.54:1 (PASS) */
+}
+
+/* Use tools like WebAIM Contrast Checker to verify */`,
+        });
+        if (failingCount > 3) {
+            recommendations.push({
+                priority: 'medium',
+                code: 'CONT_DESIGN_SYSTEM',
+                message: 'Consider establishing accessible color guidelines in your design system',
+                codeExample: `/* Define accessible color pairings in CSS variables */
+:root {
+  --text-primary: #1a1a1a;    /* For white backgrounds */
+  --text-secondary: #5c5c5c;  /* For white backgrounds */
+  --text-on-dark: #ffffff;    /* For dark backgrounds */
+  --bg-dark: #2d2d2d;         /* Pairs with --text-on-dark */
+}`,
+            });
+        }
+    }
+    return recommendations;
+}
+/**
+ * Extracts color contrast audit data from Lighthouse rawAudits.
+ * Analyzes the 'color-contrast' audit results and generates findings.
+ *
+ * @param rawAudits - Raw Lighthouse audits object from LighthouseResult
+ * @returns Contrast analysis result with issues, findings, and recommendations
+ */
+export function extractContrastAudit(rawAudits) {
+    const colorContrastAudit = rawAudits['color-contrast'];
+    // Default result for missing audit
+    if (!colorContrastAudit) {
+        return {
+            passed: true,
+            score: null,
+            failingElementsCount: 0,
+            issues: [],
+            findings: [],
+            recommendations: [],
+        };
+    }
+    const score = colorContrastAudit.score ?? null;
+    const passed = score === 1;
+    // Extract detailed items from audit details
+    const details = colorContrastAudit.details;
+    const items = details?.items || [];
+    // Parse each item into ContrastIssue
+    const issues = [];
+    for (const item of items) {
+        const issue = extractContrastIssue(item);
+        if (issue) {
+            issues.push(issue);
+        }
+    }
+    const failingElementsCount = issues.length;
+    // Generate findings and recommendations
+    const findings = generateFindings(passed, failingElementsCount, issues);
+    const recommendations = generateRecommendations(passed, failingElementsCount);
+    return {
+        passed,
+        score,
+        failingElementsCount,
+        issues,
+        findings,
+        recommendations,
+    };
+}
+//# sourceMappingURL=contrast-analyzer.js.map
