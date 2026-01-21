@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { Command, InvalidArgumentError } from 'commander';
+import { Command, InvalidArgumentError, Option } from 'commander';
 import chalk from 'chalk';
 import { validateUrl } from './validators.js';
 import { createBrowserSession, closeBrowserSession } from '../browser/launcher.js';
@@ -8,8 +8,12 @@ import { fetchPageContent } from '../browser/page-fetcher.js';
 import { createSpinner, logError } from '../utils/logger.js';
 import { ensureDirectory } from '../utils/fs.js';
 import { runAnalysis, type AnalysisResult } from '../analyzer.js';
+import { gradeAnalysisResult } from '../grading/index.js';
+import { loadBrandingConfig, saveHtmlReport, saveJsonReport } from '../reporting/index.js';
 import type { BrowserSession } from '../browser/types.js';
 import type { Finding } from '../types/findings.js';
+import type { LetterGrade } from '../types/grades.js';
+import type { GradedAnalysisResult } from '../types/grades.js';
 
 // Wrap validateUrl to throw Commander's InvalidArgumentError for clean error output
 function validateUrlArg(value: string): string {
@@ -34,6 +38,24 @@ function getSeverityDisplay(severity: Finding['severity']): { icon: string; colo
       return { icon: '!', color: chalk.yellow };
     case 'info':
       return { icon: 'i', color: chalk.blue };
+  }
+}
+
+/**
+ * Get chalk color for a letter grade.
+ */
+function getGradeColor(grade: LetterGrade): typeof chalk {
+  switch (grade) {
+    case 'A':
+      return chalk.green;
+    case 'B':
+      return chalk.greenBright;
+    case 'C':
+      return chalk.yellow;
+    case 'D':
+      return chalk.rgb(255, 165, 0); // orange
+    case 'F':
+      return chalk.red;
   }
 }
 
@@ -76,9 +98,9 @@ function displaySection(title: string, section: { findings: Finding[] } | null):
 }
 
 /**
- * Display the analysis results.
+ * Display the analysis results with grades.
  */
-function displayResults(result: AnalysisResult): void {
+function displayResults(result: GradedAnalysisResult): void {
   console.log();
   console.log(chalk.cyan.bold('='.repeat(60)));
   console.log(chalk.cyan.bold('  WEBSITE ANALYSIS REPORT'));
@@ -97,6 +119,36 @@ function displayResults(result: AnalysisResult): void {
   console.log(chalk.red(`    Errors:   ${result.summary.errors}`));
   console.log(chalk.yellow(`    Warnings: ${result.summary.warnings}`));
   console.log(chalk.blue(`    Info:     ${result.summary.infos}`));
+  console.log();
+
+  // Grades
+  console.log(chalk.cyan.bold('-'.repeat(60)));
+  console.log(chalk.cyan.bold('  GRADES'));
+  console.log(chalk.cyan.bold('-'.repeat(60)));
+  console.log();
+
+  const { overall, ...categoryGrades } = result.grades;
+  const overallColor = getGradeColor(overall.grade);
+  console.log(`  Overall: ${overallColor(overall.grade)} (${overall.score}%)`);
+  console.log();
+
+  const categoryNames: Record<string, string> = {
+    seo: 'SEO',
+    performance: 'Performance',
+    security: 'Security',
+    mobile: 'Mobile',
+    ux: 'UX',
+    content: 'Content',
+    bestPractices: 'Best Practices',
+    responsiveness: 'Responsiveness',
+    crawlability: 'Crawlability',
+  };
+
+  for (const [key, grade] of Object.entries(categoryGrades)) {
+    const name = categoryNames[key] || key;
+    const color = getGradeColor(grade.grade);
+    console.log(`  ${name.padEnd(16)} ${color(grade.grade)} (${grade.score}%)`);
+  }
   console.log();
 
   // SEO Section
@@ -268,7 +320,12 @@ program
   .argument('<url>', 'URL to analyze', validateUrlArg)
   .option('-d, --depth <type>', 'scan depth (quick/deep)', 'quick')
   .option('-o, --output <dir>', 'output directory for reports', './reports')
-  .action(async (url: string, options: { depth: string; output: string }) => {
+  .addOption(
+    new Option('-f, --format <type>', 'output format')
+      .choices(['html', 'json', 'both'])
+      .default('html')
+  )
+  .action(async (url: string, options: { depth: string; output: string; format: string }) => {
     const spinner = createSpinner('Initializing browser...');
 
     let session: BrowserSession | undefined;
@@ -297,10 +354,41 @@ program
         requests: fetchResult.requests,
       });
 
+      // Grade the analysis result
+      spinner.text = 'Calculating grades...';
+      const gradedResult = gradeAnalysisResult(analysisResult);
+
+      // Load branding config
+      const branding = await loadBrandingConfig();
+
+      // Generate reports based on format option
+      spinner.text = 'Generating reports...';
+      const savedFiles: string[] = [];
+
+      if (options.format === 'html' || options.format === 'both') {
+        const htmlPath = await saveHtmlReport(gradedResult, branding, options.output);
+        savedFiles.push(htmlPath);
+      }
+
+      if (options.format === 'json' || options.format === 'both') {
+        const jsonPath = await saveJsonReport(gradedResult, options.output);
+        savedFiles.push(jsonPath);
+      }
+
       spinner.succeed(`Analysis complete: ${fetchResult.title || '(no title)'}`);
 
-      // Display results
-      displayResults(analysisResult);
+      // Display results (pass graded result)
+      displayResults(gradedResult);
+
+      // Print saved report paths
+      if (savedFiles.length > 0) {
+        console.log(chalk.cyan.bold('  REPORTS SAVED'));
+        console.log(chalk.cyan.bold('-'.repeat(60)));
+        for (const file of savedFiles) {
+          console.log(chalk.green(`  ${file}`));
+        }
+        console.log();
+      }
 
     } catch (error) {
       spinner.fail('Scan failed');
