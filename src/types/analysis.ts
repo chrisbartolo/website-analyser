@@ -315,6 +315,46 @@ export interface AccessibilityBasicsData {
   contrastIssueCount: number;
 }
 
+/**
+ * Keyboard navigation analysis data.
+ */
+export interface KeyboardNavData {
+  tabIndexIssues: number;
+  focusableCount: number;
+  skipLinkExists: boolean;
+}
+
+/**
+ * Broken links analysis data.
+ */
+export interface BrokenLinksData {
+  checked: number;
+  broken: string[];
+  limited: boolean;  // true = single-page analysis only
+}
+
+/**
+ * Redirect chain analysis data.
+ */
+export interface RedirectData {
+  chainLength: number;
+  finalUrl: string | null;
+  intermediateUrls: string[];
+}
+
+/**
+ * Complete best practices analysis result.
+ */
+export interface BestPracticesAnalysisResult {
+  htmlStructure: HtmlStructureData;
+  accessibility: AccessibilityBasicsData;
+  keyboard: KeyboardNavData;
+  brokenLinks: BrokenLinksData;
+  redirects: RedirectData;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
+
 // ============================================================================
 // UX Analysis Types
 // ============================================================================
