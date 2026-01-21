@@ -13,7 +13,7 @@ Website Analyser follows a four-phase progression from CLI foundation through co
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - CLI interface, URL handling, browser driver infrastructure
-- [ ] **Phase 2: Core Analysis** - Data gathering plus SEO, Performance, Security auditors
+- [x] **Phase 2: Core Analysis** - Data gathering plus SEO, Performance, Security auditors
 - [ ] **Phase 3: Complete Coverage** - Remaining 6 category auditors (UX, Mobile, Content, Best Practices, Crawlability, Responsiveness)
 - [ ] **Phase 4: Grading & Reporting** - Scoring system and professional HTML report generation
 
@@ -48,12 +48,12 @@ Plans:
 **Plans**: 6 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Foundation: Dependencies, type definitions, Cheerio loader utility
-- [ ] 02-02-PLAN.md — SEO Part 1: Meta tags, Open Graph, headings, canonical analyzers
-- [ ] 02-03-PLAN.md — SEO Part 2: Image alt text, structured data, robots.txt, sitemap analyzers
-- [ ] 02-04-PLAN.md — Performance: Lighthouse runner, image optimization, blocking resources, PageSpeed Insights
-- [ ] 02-05-PLAN.md — Security: SSL, headers, mixed content, cookie analyzers
-- [ ] 02-06-PLAN.md — Integration: Wire all analyzers into CLI, display findings
+- [x] 02-01-PLAN.md — Foundation: Dependencies, type definitions, Cheerio loader utility
+- [x] 02-02-PLAN.md — SEO Part 1: Meta tags, Open Graph, headings, canonical analyzers
+- [x] 02-03-PLAN.md — SEO Part 2: Image alt text, structured data, robots.txt, sitemap analyzers
+- [x] 02-04-PLAN.md — Performance: Lighthouse runner, image optimization, blocking resources, PageSpeed Insights
+- [x] 02-05-PLAN.md — Security: SSL, headers, mixed content, cookie analyzers
+- [x] 02-06-PLAN.md — Integration: Wire all analyzers into CLI, display findings
 
 ### Phase 3: Complete Coverage
 **Goal**: User gets full 9-category analysis covering all aspects of website quality
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2025-01-21 |
-| 2. Core Analysis | 0/6 | Not started | - |
+| 2. Core Analysis | 6/6 | Complete | 2026-01-21 |
 | 3. Complete Coverage | 0/TBD | Not started | - |
 | 4. Grading & Reporting | 0/TBD | Not started | - |
 
