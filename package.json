@@ -1,0 +1,37 @@
+{
+  "name": "website-analyser",
+  "version": "1.0.0",
+  "description": "Analyze website accessibility, SEO, and performance",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "website-analyser": "./bin/website-analyser.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/index.ts",
+    "start": "node dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "website",
+    "analyzer",
+    "accessibility",
+    "seo",
+    "performance"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "ora": "^9.1.0",
+    "puppeteer": "^24.35.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
