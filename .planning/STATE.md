@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3, 4, 5 complete)
+**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3, 4, 5, 6 complete)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
-Plan: 5 of TBD in current phase
+Plan: 6 of TBD in current phase
 Status: In progress - Wave 3 executing
-Last activity: 2026-01-21 - Completed 04-05-PLAN.md (HTML report generator)
+Last activity: 2026-01-21 - Completed 04-06-PLAN.md (JSON exporter)
 
-Progress: [#####-----] 50% (Phase 4)
+Progress: [######----] 60% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
+- Total plans completed: 14
 - Average duration: 2.7 min
-- Total execution time: 35.5 min
+- Total execution time: 37.5 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [#####-----] 50% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 5 | 7.5 min | 1.5 min |
+| 04-grading-reporting | 6 | 9.5 min | 1.6 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2 min), 04-03 (1 min), 04-02 (1 min), 04-04 (2 min), 04-05 (1.5 min)
+- Last 5 plans: 04-03 (1 min), 04-02 (1 min), 04-04 (2 min), 04-05 (1.5 min), 04-06 (2 min)
 - Trend: stable to improving
 
 *Updated after each plan completion*
@@ -84,6 +84,9 @@ Recent decisions affecting current work:
 - Small badge variant for category sections, large for overall grade
 - Template composition pattern: html-generator delegates to report.ts which composes styles + components
 - Report filename format: report-{hostname}-{ISO-timestamp}.html with sanitized characters
+- JSON export imports generateReportFilename from html-generator to avoid duplication
+- JsonReport version field for API stability tracking
+- JSON summary includes findingCount per category for quick overview
 
 ### Pending Todos
 
@@ -96,11 +99,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
-Phase 4 Plans 1, 2, 3, 4, 5 complete - no issues.
+Phase 4 Plans 1, 2, 3, 4, 5, 6 complete - no issues.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 04-05-PLAN.md
+Stopped at: Completed 04-06-PLAN.md
 Resume file: None
-Notes: HTML report generator created with branded templates, executive summary, 9 category sections, and file saving. Wave 3 in progress (04-05 complete).
+Notes: JSON exporter created with CI-friendly structure. Wave 3 in progress (04-05, 04-06 complete).
