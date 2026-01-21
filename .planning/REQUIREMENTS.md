@@ -142,15 +142,60 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CLI-01 | TBD | Pending |
-| CLI-02 | TBD | Pending |
-| ... | ... | ... |
+| CLI-01 | 1 | Pending |
+| CLI-02 | 1 | Pending |
+| CLI-03 | 1 | Pending |
+| CLI-04 | 1 | Pending |
+| SEO-01 | 2 | Pending |
+| SEO-02 | 2 | Pending |
+| SEO-03 | 2 | Pending |
+| SEO-04 | 2 | Pending |
+| SEO-05 | 2 | Pending |
+| SEO-06 | 2 | Pending |
+| SEO-07 | 2 | Pending |
+| SEO-08 | 2 | Pending |
+| PERF-01 | 2 | Pending |
+| PERF-02 | 2 | Pending |
+| PERF-03 | 2 | Pending |
+| PERF-04 | 2 | Pending |
+| PERF-05 | 2 | Pending |
+| SEC-01 | 2 | Pending |
+| SEC-02 | 2 | Pending |
+| SEC-03 | 2 | Pending |
+| SEC-04 | 2 | Pending |
+| MOB-01 | 3 | Pending |
+| MOB-02 | 3 | Pending |
+| UX-01 | 3 | Pending |
+| UX-02 | 3 | Pending |
+| UX-03 | 3 | Pending |
+| UX-04 | 3 | Pending |
+| CONT-01 | 3 | Pending |
+| CONT-02 | 3 | Pending |
+| CONT-03 | 3 | Pending |
+| CONT-04 | 3 | Pending |
+| BEST-01 | 3 | Pending |
+| BEST-02 | 3 | Pending |
+| BEST-03 | 3 | Pending |
+| BEST-04 | 3 | Pending |
+| BEST-05 | 3 | Pending |
+| RESP-01 | 3 | Pending |
+| CRAWL-01 | 3 | Pending |
+| CRAWL-02 | 3 | Pending |
+| CRAWL-03 | 3 | Pending |
+| GRADE-01 | 4 | Pending |
+| GRADE-02 | 4 | Pending |
+| GRADE-03 | 4 | Pending |
+| RPT-01 | 4 | Pending |
+| RPT-02 | 4 | Pending |
+| RPT-03 | 4 | Pending |
+| RPT-04 | 4 | Pending |
+| RPT-05 | 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 38 total
-- Mapped to phases: 0
-- Unmapped: 38 ⚠️
+- Mapped to phases: 38
+- Unmapped: 0
 
 ---
 *Requirements defined: 2025-01-21*
-*Last updated: 2025-01-21 after initial definition*
+*Last updated: 2025-01-21 after roadmap creation*
