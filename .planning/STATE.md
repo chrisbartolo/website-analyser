@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 3 complete)
+**Current focus:** Phase 4 - Grading & Reporting (Plans 1, 2, 3 complete)
 
 ## Current Position
 
 Phase: 4 of 4 (Grading & Reporting)
 Plan: 3 of TBD in current phase
-Status: In progress - Wave 2 execution
-Last activity: 2026-01-21 - Completed 04-03-PLAN.md (Branding config loader)
+Status: In progress - Wave 2 complete
+Last activity: 2026-01-21 - Completed 04-02-PLAN.md (Grading algorithm)
 
-Progress: [##--------] 20% (Phase 4)
+Progress: [###-------] 30% (Phase 4)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 3.1 min
-- Total execution time: 31 min
+- Total plans completed: 11
+- Average duration: 2.9 min
+- Total execution time: 32 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [##--------] 20% (Phase 4)
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 7 min | 3.5 min |
 | 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 2 | 3 min | 1.5 min |
+| 04-grading-reporting | 3 | 4 min | 1.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-05 (4 min), 02-03 (4 min), 02-06 (4 min), 04-01 (2 min), 04-03 (1 min)
+- Last 5 plans: 02-03 (4 min), 02-06 (4 min), 04-01 (2 min), 04-03 (1 min), 04-02 (1 min)
 - Trend: stable to improving
 
 *Updated after each plan completion*
@@ -76,6 +76,8 @@ Recent decisions affecting current work:
 - Config files searched in order: .website-analyser.json, website-analyser.config.json
 - Empty BrandingConfig returned if no config file found (graceful default)
 - Invalid hex colors logged as warnings and removed from config
+- Failed categories return null score and are excluded from weighted average calculation
+- Category score = 100 - sum(severity deductions), clamped to [0, 100]
 
 ### Pending Todos
 
@@ -88,11 +90,11 @@ Addressed in Phase 1:
 - Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
 
 Phase 2 complete - no outstanding concerns.
-Phase 4 Plans 1, 3 complete - no issues.
+Phase 4 Plans 1, 2, 3 complete - no issues.
 
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 04-03-PLAN.md
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
-Notes: Branding config loader (loadBrandingConfig) created. Searches .website-analyser.json and website-analyser.config.json in cwd. Ready for 04-07 (HTML report generator).
+Notes: Grading algorithm complete. calculateCategoryScore, calculateCategoryGrade, calculateOverallScore, gradeAnalysisResult all implemented. Wave 2 complete (04-02, 04-03). Ready for Wave 3.
