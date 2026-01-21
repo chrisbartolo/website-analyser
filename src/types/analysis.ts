@@ -290,3 +290,85 @@ export interface SecurityAnalysisResult {
   findings: Finding[];
   recommendations: Recommendation[];
 }
+
+// ============================================================================
+// Best Practices Analysis Types
+// ============================================================================
+
+/**
+ * HTML structure validation data.
+ */
+export interface HtmlStructureData {
+  hasDoctype: boolean;
+  doctypeValid: boolean;
+  obsoleteTags: string[];
+  deprecatedAttributes: string[];
+}
+
+/**
+ * Accessibility basics data extracted from Lighthouse.
+ */
+export interface AccessibilityBasicsData {
+  lighthouseScore: number | null;
+  altTextCoverage: number;
+  ariaIssueCount: number;
+  contrastIssueCount: number;
+}
+
+// ============================================================================
+// UX Analysis Types
+// ============================================================================
+
+/**
+ * Navigation structure data.
+ */
+export interface NavigationData {
+  hasNavElement: boolean;
+  navCount: number;
+  hasAriaLabels: boolean;
+  linkCount: number;
+}
+
+/**
+ * Link visibility and discoverability data.
+ */
+export interface LinkVisibilityData {
+  total: number;
+  visibleCount: number;
+  underlinedCount: number;
+  colorDistinctCount: number;
+}
+
+/**
+ * Click depth analysis data.
+ * Note: limited=true means single-page analysis only (cannot crawl entire site).
+ */
+export interface ClickDepthData {
+  internalLinkCount: number;
+  externalLinkCount: number;
+  limited: boolean;
+}
+
+/**
+ * Page hierarchy and semantic landmark data.
+ */
+export interface HierarchyData {
+  hasHeader: boolean;
+  hasMain: boolean;
+  hasFooter: boolean;
+  hasNav: boolean;
+  hasAside: boolean;
+  landmarkCount: number;
+}
+
+/**
+ * Complete UX analysis result.
+ */
+export interface UXAnalysisResult {
+  navigation: NavigationData;
+  linkVisibility: LinkVisibilityData;
+  clickDepth: ClickDepthData;
+  hierarchy: HierarchyData;
+  findings: Finding[];
+  recommendations: Recommendation[];
+}
