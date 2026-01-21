@@ -4,9 +4,27 @@
  * CONT-02: Reading level
  */
 
-import readability from 'text-readability-ts';
+import * as readabilityModule from 'text-readability-ts';
 import type { CheerioAPI } from '../../utils/cheerio-loader.js';
 import type { Finding, Recommendation } from '../../types/findings.js';
+
+/**
+ * Interface for the text-readability-ts library methods we use.
+ */
+interface ReadabilityLib {
+  fleschReadingEase(text: string): number;
+  fleschKincaidGrade(text: string): number;
+  textStandard(text: string, floatOutput?: boolean): string | number;
+  lexiconCount(text: string, removePunctuation?: boolean): number;
+  sentenceCount(text: string): number;
+}
+
+// Handle text-readability-ts CJS/ESM interop - may be default export or module itself
+const readability = (
+  'default' in readabilityModule
+    ? (readabilityModule as { default: ReadabilityLib }).default
+    : readabilityModule
+) as unknown as ReadabilityLib;
 
 /**
  * Result of readability analysis.
