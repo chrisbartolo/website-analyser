@@ -32,7 +32,8 @@
     "puppeteer": "^24.35.0",
     "robots-parser": "^3.0.1",
     "sitemapper": "^4.0.2",
-    "ssl-checker": "^2.0.10"
+    "ssl-checker": "^2.0.10",
+    "text-readability-ts": "^1.0.11"
   },
   "devDependencies": {
     "@types/node": "^25.0.9",
