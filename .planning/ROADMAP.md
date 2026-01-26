@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - CLI interface, URL handling, browser driver infrastructure
 - [x] **Phase 2: Core Analysis** - Data gathering plus SEO, Performance, Security auditors
 - [x] **Phase 3: Complete Coverage** - Remaining 6 category auditors (UX, Mobile, Content, Best Practices, Crawlability, Responsiveness)
-- [ ] **Phase 4: Grading & Reporting** - Scoring system and professional HTML report generation
+- [x] **Phase 4: Grading & Reporting** - Scoring system and professional HTML report generation
 
 ## Phase Details
 
@@ -95,13 +95,13 @@ Plans:
 **Plans**: 7 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Foundation: Type definitions (grades.ts, config.ts), thresholds module
-- [ ] 04-02-PLAN.md — Grading: Category scoring and weighted average calculation
-- [ ] 04-03-PLAN.md — Branding: Config file loader (.website-analyser.json)
-- [ ] 04-04-PLAN.md — HTML Templates: CSS styles and reusable components
-- [ ] 04-05-PLAN.md — HTML Generator: Full report generation with executive summary
-- [ ] 04-06-PLAN.md — JSON Export: CI-friendly JSON output
-- [ ] 04-07-PLAN.md — Integration: Wire grading and reporting into CLI, add --format flag
+- [x] 04-01-PLAN.md — Foundation: Type definitions (grades.ts, config.ts), thresholds module
+- [x] 04-02-PLAN.md — Grading: Category scoring and weighted average calculation
+- [x] 04-03-PLAN.md — Branding: Config file loader (.website-analyser.json)
+- [x] 04-04-PLAN.md — HTML Templates: CSS styles and reusable components
+- [x] 04-05-PLAN.md — HTML Generator: Full report generation with executive summary
+- [x] 04-06-PLAN.md — JSON Export: CI-friendly JSON output
+- [x] 04-07-PLAN.md — Integration: Wire grading and reporting into CLI, add --format flag
 
 ## Progress
 
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2025-01-21 |
 | 2. Core Analysis | 6/6 | Complete | 2026-01-21 |
 | 3. Complete Coverage | 11/11 | Complete | 2026-01-21 |
-| 4. Grading & Reporting | 0/7 | Not started | - |
+| 4. Grading & Reporting | 7/7 | Complete | 2026-01-21 |
 
 ## Requirement Coverage
 

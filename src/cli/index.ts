@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import 'dotenv/config';
 import { Command, InvalidArgumentError, Option } from 'commander';
 import chalk from 'chalk';
 import { validateUrl } from './validators.js';
@@ -362,10 +363,10 @@ program
       const branding = await loadBrandingConfig();
 
       // Generate reports based on format option
-      spinner.text = 'Generating reports...';
       const savedFiles: string[] = [];
 
       if (options.format === 'html' || options.format === 'both') {
+        spinner.text = 'Generating AI-powered insights...';
         const htmlPath = await saveHtmlReport(gradedResult, branding, options.output);
         savedFiles.push(htmlPath);
       }

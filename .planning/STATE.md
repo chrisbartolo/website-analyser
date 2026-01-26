@@ -5,107 +5,95 @@
 See: .planning/PROJECT.md (updated 2025-01-21)
 
 **Core value:** Deliver comprehensive, professional website audits that clients can understand and act on
-**Current focus:** Phase 4 - Grading & Reporting (COMPLETE)
+**Current focus:** Project Complete - All phases delivered with AI enhancement
 
 ## Current Position
 
-Phase: 4 of 4 (Grading & Reporting)
-Plan: 7 of 7 in current phase
-Status: Phase 4 COMPLETE
-Last activity: 2026-01-21 - Completed 04-07-PLAN.md (CLI Integration)
+Phase: 4 of 4 (Grading & Reporting) - COMPLETE
+Status: Project feature-complete with AI-powered analysis and insights
+Last activity: 2026-01-22 - Added AI-powered content clarity analysis, fixed performance grading
 
-Progress: [##########] 100% (Phase 4)
+Progress: [##########] 100% (All Phases)
 
-## Performance Metrics
+## Completed Features
 
-**Velocity:**
-- Total plans completed: 15
-- Average duration: 2.7 min
-- Total execution time: 40 min
+### Core Analysis (Phase 1-2)
+- 9 analysis categories: SEO, Performance, Security, Mobile, UX, Content, Best Practices, Responsiveness, Crawlability
+- Puppeteer headless browser with incognito contexts
+- Lighthouse integration for Core Web Vitals
+- Graceful degradation for failed analyzers
 
-**By Phase:**
+### Grading & Reporting (Phase 4)
+- A-F letter grading with weighted scoring
+- Performance grading uses Lighthouse score directly (aligned with GTmetrix)
+- Professional HTML reports with premium styling
+- JSON export for CI/CD integration
+- Branding configuration via .website-analyser.json
 
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 01-foundation | 2 | 7 min | 3.5 min |
-| 02-core-analysis | 6 | 21 min | 3.5 min |
-| 04-grading-reporting | 7 | 12 min | 1.7 min |
+### AI-Powered Content Clarity Analysis (Enhancement - 2026-01-22)
+- AI-powered analysis of value proposition clarity
+- Detects vague/ambiguous headlines that don't explain business purpose
+- Analyzes CTA quality and visibility
+- Identifies image-heavy pages with insufficient text
+- Hybrid approach: AI when API key available, pattern-based fallback
+- Does NOT assume what business does - flags ambiguity as an issue
 
-**Recent Trend:**
-- Last 5 plans: 04-04 (2 min), 04-05 (1.5 min), 04-06 (2 min), 04-07 (2.5 min)
-- Trend: stable
+### AI-Powered Insights (Enhancement)
+- Claude API integration via Anthropic SDK
+- Personalized executive summaries (does not assume business type)
+- Strategic business recommendations with impact analysis
+- Consultant-style narrative tone
+- Fallback content when API unavailable
+- Environment variable support via .env file
 
-*Updated after each plan completion*
+## Key Files
 
-## Accumulated Context
+| File | Purpose |
+|------|---------|
+| src/cli/index.ts | CLI entry point with dotenv loading |
+| src/analyzer.ts | Main analysis orchestrator (uses async content analysis) |
+| src/grading/grader.ts | Grade calculation with Lighthouse-aligned performance scoring |
+| src/analyzers/content/clarity-analyzer.ts | Pattern-based content clarity analysis |
+| src/analyzers/content/ai-clarity-analyzer.ts | AI-powered content clarity analysis |
+| src/analyzers/content/index.ts | Content analysis orchestrator (AI with fallback) |
+| src/reporting/ai-insights.ts | AI-powered insights generation |
+| src/reporting/templates/report.ts | Premium HTML template |
+| src/reporting/templates/components.ts | UI components |
+| src/reporting/templates/styles.ts | Premium CSS styling |
+| .website-analyser.json | Branding configuration |
+| .env | API key configuration (gitignored) |
 
-### Decisions
+## Configuration
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+### Branding (.website-analyser.json)
+```json
+{
+  "companyName": "Company Name",
+  "consultantName": "Consultant Name",
+  "consultantTitle": "Title",
+  "consultantEmail": "email@example.com",
+  "primaryColor": "#1e3a5f",
+  "accentColor": "#c9a227"
+}
+```
 
-- ESM-only configuration with type: module for ora 9.x and chalk 5.x compatibility
-- NodeNext moduleResolution for proper ESM imports with .js extensions
-- Strict TypeScript enabled for type safety
-- Use Commander InvalidArgumentError wrapper for clean error messages without stack traces
-- Use networkidle2 (not networkidle0) for sites with persistent analytics connections
-- Use incognito browser contexts for memory isolation
-- Use CheerioAPI type re-export for analyzer type safety
-- All analyzer results include findings[] and recommendations[] arrays
-- Use browser wsEndpoint port extraction for Lighthouse integration
-- Use ssl-checker namespace import with runtime default extraction for ESM/CJS interop
-- CJS/ESM interop pattern: import * as module, check 'default' in module, cast through unknown
-- Run SEO, Performance, Security analysis in parallel for speed
-- Individual analyzer failures don't crash the entire analysis (graceful degradation)
-- Severity-based coloring: red=error, yellow=warning, blue=info
-- Flag zoom-disabled viewport as accessibility warning, not error
-- Default mobile audit results to passing when Lighthouse not available
-- Use domhandler Element type for Cheerio element parameters in helper functions
-- Click depth marked limited=true since single-page analysis cannot determine true click depth across site
-- UX analyzer orchestrator pattern: runUXAnalysis combines 4 UX analyzers
-- Orphan page analysis marked limited=true since true orphan detection requires full site crawl
-- Session IDs in URLs treated as error severity due to severe duplicate content impact
-- Content analyzer orchestrator pattern: runContentAnalysis combines 4 content analyzers (contrast, readability, hierarchy, density)
-- ContentDensityResult classifies content as sparse/balanced/dense/code-heavy based on text-to-HTML ratio
-- All 9 analyzer categories integrated with try/catch graceful degradation
-- Generic displaySection helper for consistent CLI category display
-- Sitemap URLs passed from SEO result to crawlability analyzer for orphan detection
-- Grade thresholds: A>=90, B>=80, C>=70, D>=60, F<60 (standard academic scale)
-- Category weights: Performance 20%, SEO 15%, Security 15%, Mobile/UX/Content/BestPractices 10%, Responsiveness/Crawlability 5%
-- Severity deductions: error=10, warning=3, info=1 points
-- Config files searched in order: .website-analyser.json, website-analyser.config.json
-- Empty BrandingConfig returned if no config file found (graceful default)
-- Invalid hex colors logged as warnings and removed from config
-- Failed categories return null score and are excluded from weighted average calculation
-- Category score = 100 - sum(severity deductions), clamped to [0, 100]
-- CSS variables for all colors (branding, grades, severities) for theming support
-- Monospace severity icons [x], [!], [i] for accessible text rendering
-- HTML escaping on all user-provided content for XSS prevention
-- Small badge variant for category sections, large for overall grade
-- Template composition pattern: html-generator delegates to report.ts which composes styles + components
-- Report filename format: report-{hostname}-{ISO-timestamp}.html with sanitized characters
-- JSON export imports generateReportFilename from html-generator to avoid duplication
-- JsonReport version field for API stability tracking
-- JSON summary includes findingCount per category for quick overview
-- --format option uses Commander Option.choices() for validation
-- getGradeColor helper maps letter grades to chalk colors (A=green, B=greenBright, C=yellow, D=orange, F=red)
+### API Key (.env)
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
 
-### Pending Todos
+## Technical Decisions
 
-None.
-
-### Blockers/Concerns
-
-Addressed in Phase 1:
-- Headless browser memory management - RESOLVED: using incognito contexts and proper cleanup in finally block
-- Dynamic content handling - RESOLVED: using networkidle2 for reliable page loading
-
-Phase 2 complete - no outstanding concerns.
-Phase 4 complete - all 7 plans executed successfully.
+Key decisions from development:
+- ESM-only configuration with type: module
+- dotenv/config import for automatic .env loading
+- AI fallback pattern: try API, fall back to template-based insights
+- Premium typography: Playfair Display (headings), Inter (body), JetBrains Mono (code)
+- CSS variables for all colors enabling easy theming
+- Sticky navigation for improved report UX
 
 ## Session Continuity
 
-Last session: 2026-01-21
-Stopped at: Completed 04-07-PLAN.md (CLI Integration)
-Resume file: None
-Notes: Phase 4 complete. Website analyser is now feature-complete with grading, HTML/JSON reporting, and configurable output format via CLI.
+Last session: 2026-01-22
+Status: Project complete with enhanced AI analysis
+Notes: Added AI-powered content clarity analysis that intelligently detects vague headlines, unclear value propositions, and ambiguous business communication. Performance grading now uses Lighthouse score directly, aligning with industry tools like GTmetrix. AI insights prompt strengthened to never assume what a business does - flags ambiguity as an issue instead.

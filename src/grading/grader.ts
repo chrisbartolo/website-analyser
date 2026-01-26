@@ -24,6 +24,34 @@ export function calculateCategoryScore(findings: Finding[]): number {
 }
 
 /**
+ * Calculate performance score using Lighthouse score as primary metric.
+ * This aligns our grading with industry-standard tools like GTmetrix.
+ *
+ * The Lighthouse performance score is a weighted average of:
+ * - First Contentful Paint (10%)
+ * - Speed Index (10%)
+ * - Largest Contentful Paint (25%)
+ * - Total Blocking Time (30%)
+ * - Cumulative Layout Shift (25%)
+ *
+ * @param lighthouseScore - Lighthouse performance score (0-100)
+ * @param findings - Array of findings for additional context
+ * @returns Numeric score from 0-100
+ */
+export function calculatePerformanceScore(
+  lighthouseScore: number | null,
+  findings: Finding[]
+): number {
+  // If Lighthouse score is available, use it as the primary metric
+  if (lighthouseScore !== null && lighthouseScore >= 0) {
+    return Math.round(lighthouseScore);
+  }
+
+  // Fall back to findings-based scoring if Lighthouse unavailable
+  return calculateCategoryScore(findings);
+}
+
+/**
  * Calculate full grade result for a category.
  *
  * @param findings - Array of findings for the category
@@ -88,10 +116,28 @@ function createNullGrade(): CategoryGrade {
  * @returns GradedAnalysisResult with grades for all categories
  */
 export function gradeAnalysisResult(result: AnalysisResult): GradedAnalysisResult {
+  // Calculate performance grade using Lighthouse score directly
+  // This aligns with industry-standard tools like GTmetrix
+  const performanceGrade: CategoryGrade = result.performance
+    ? (() => {
+        const lighthouseScore = result.performance.scores?.performance ?? null;
+        const score = calculatePerformanceScore(lighthouseScore, result.performance.findings);
+        const findings = result.performance.findings;
+        return {
+          grade: scoreToGrade(score),
+          score,
+          findingCount: findings.length,
+          errors: findings.filter(f => f.severity === 'error').length,
+          warnings: findings.filter(f => f.severity === 'warning').length,
+          infos: findings.filter(f => f.severity === 'info').length,
+        };
+      })()
+    : createNullGrade();
+
   // Calculate grade for each category
   const categoryGrades = {
     seo: result.seo ? calculateCategoryGrade(result.seo.findings) : createNullGrade(),
-    performance: result.performance ? calculateCategoryGrade(result.performance.findings) : createNullGrade(),
+    performance: performanceGrade,
     security: result.security ? calculateCategoryGrade(result.security.findings) : createNullGrade(),
     mobile: result.mobile ? calculateCategoryGrade(result.mobile.findings) : createNullGrade(),
     ux: result.ux ? calculateCategoryGrade(result.ux.findings) : createNullGrade(),

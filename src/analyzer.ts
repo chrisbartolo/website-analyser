@@ -21,7 +21,7 @@ import {
 } from './analyzers/security/index.js';
 import { runMobileAnalysis, type MobileAnalysisResult } from './analyzers/mobile/index.js';
 import { runUXAnalysis, type UXAnalysisResult } from './analyzers/ux/index.js';
-import { runContentAnalysis, type ContentAnalysisResult } from './analyzers/content/index.js';
+import { runContentAnalysisAsync, type ContentAnalysisResult } from './analyzers/content/index.js';
 import { runBestPracticesAnalysis, type BestPracticesAnalysisResult } from './analyzers/best-practices/index.js';
 import { runResponsivenessAnalysis, type ResponsivenessAnalysisResult } from './analyzers/responsiveness/index.js';
 import { runCrawlabilityAnalysis, type CrawlabilityAnalysisResult } from './analyzers/crawlability/index.js';
@@ -301,10 +301,10 @@ export async function runAnalysis(options: AnalysisOptions): Promise<AnalysisRes
     console.error('UX analysis failed:', error);
   }
 
-  // Run Content analysis
+  // Run Content analysis (async for AI-powered clarity analysis)
   let contentResult: ContentAnalysisResult | null = null;
   try {
-    contentResult = runContentAnalysis($, html, rawAudits);
+    contentResult = await runContentAnalysisAsync($, html, rawAudits);
   } catch (error) {
     console.error('Content analysis failed:', error);
   }

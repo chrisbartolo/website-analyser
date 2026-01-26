@@ -1,2 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.local
+
+# Reports (generated output)
+reports/
+
 # GSD intel (auto-generated, local-only)
 .planning/intel/
+
+# OS files
+.DS_Store
